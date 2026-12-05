@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 const MESSAGES: Record<string, string> = {
 	'/solucoes/wifi': 'Olá! Vim pela página da MAIS Wi-Fi e gostaria de uma proposta.',
 	'/solucoes/tecnologia': 'Olá! Vim pela página da MAIS Tecnologia e gostaria de uma proposta.',
-	'/solucoes/guias': 'Olá! Vim pela página da MAIS GuIAs e gostaria de uma proposta.',
+	'/solucoes/guias': 'Olá! Vim pela página da MAIS GuIAr e gostaria de uma proposta.',
 };
 
 const DEFAULT_MESSAGE = 'Olá! Vim pelo site da Mais Empresas e gostaria de falar com a equipe.';

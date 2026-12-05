@@ -288,7 +288,7 @@ const solutionSeeds = [
 	{
 		slug: 'guias',
 		number: '03',
-		name: 'MAIS GuIAs',
+		name: 'MAIS GuIAr',
 		logo: 'https://horizons-cdn.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/4bd6aae14507f81e56463e82c3cb35b7.jpg',
 		tagline: 'Mais inteligência em cada trajeto.',
 		description: 'Monitoramento veicular que combina MDVR e análise de vídeo por inteligência artificial.',
@@ -358,7 +358,7 @@ const solutionTexts = [
 		slug: 'guias',
 		tagline: 'Mais inteligência em cada trajeto.',
 		description: 'Monitoramento veicular que combina gravador embarcado (MDVR) e análise de vídeo por inteligência artificial.',
-		seoTitle: 'MAIS GuIAs | Monitoramento veicular com MDVR e análise de vídeo por IA',
+		seoTitle: 'MAIS GuIAr | Monitoramento veicular com MDVR e análise de vídeo por IA',
 		seoDescription: 'Gravadores veiculares MDVR, GPS, câmeras e análise de vídeo com inteligência artificial para ônibus, caminhões e frotas. Atuação em todo o Brasil.',
 	},
 ];

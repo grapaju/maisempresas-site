@@ -33,7 +33,7 @@ type Collection = {
 	publicCreate: boolean;
 };
 
-const SOLUTION_OPTIONS = ['MAIS Tecnologia', 'MAIS Wi-Fi', 'MAIS GuIAs', 'Soluções integradas'];
+const SOLUTION_OPTIONS = ['MAIS Tecnologia', 'MAIS Wi-Fi', 'MAIS GuIAr', 'Soluções integradas'];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_MEDIA_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 300 * 1024 * 1024;
