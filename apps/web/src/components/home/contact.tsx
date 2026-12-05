@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import { useFormSubmission } from '@/hooks/use-form-submission';
+import { api } from '@/lib/api-client';
+import { trackEvent } from '@/lib/metrics';
+import type { SolutionRecord } from '@/data/site-defaults';
+
+export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRecord[]; whatsappUrl?: string }) {
+	const form = useFormSubmission({
+		submit: async (_values, data) => {
+			data.set('consent', 'true');
+			const record = await api.collection('contacts').create(data);
+			trackEvent('contact_submit', String(data.get('solution') ?? ''));
+			return record;
+		},
+	});
+	const [selected, setSelected] = useState('');
+
+	const solutionNames = (solutions ?? []).map((s) => s.name).filter(Boolean);
+
+	// Os botões "Solicite uma proposta" chegam com ?solucao=<slug>, para já deixar a solução escolhida.
+	useEffect(() => {
+		const slug = new URLSearchParams(window.location.search).get('solucao');
+		const match = (solutions ?? []).find((s) => s.slug === slug);
+
+		if (match) setSelected(match.name);
+	}, [solutions]);
+
+	return (
+		<section className="contact section-rail" id="contato">
+			<div className="contact-grid">
+				<div>
+					<h2>Vamos conversar sobre o seu projeto?</h2>
+					<p>Conte o que você precisa. Nossa equipe retorna com uma proposta sob medida.</p>
+				</div>
+				<form onSubmit={form.onSubmit}>
+					<input {...form.honeypotProps} />
+					<div className="form-row">
+						<label>
+							Nome
+							<input name="name" placeholder="Como podemos chamar você?" required maxLength={150} autoComplete="name" />
+						</label>
+						<label>
+							Empresa
+							<input name="company" placeholder="Nome da sua empresa" required maxLength={150} autoComplete="organization" />
+						</label>
+					</div>
+					<div className="form-row">
+						<label>
+							E-mail corporativo
+							<input name="email" type="email" placeholder="voce@empresa.com.br" required autoComplete="email" />
+						</label>
+						<label>
+							Telefone
+							<input name="phone" type="tel" placeholder="(00) 00000-0000" maxLength={30} autoComplete="tel" />
+						</label>
+					</div>
+					<label>
+						Solução de interesse
+						<select name="solution" required value={selected} onChange={(e) => setSelected(e.target.value)}>
+							<option value="" disabled>
+								Selecione uma solução
+							</option>
+							{solutionNames.map((name) => (
+								<option key={name} value={name}>
+									{name}
+								</option>
+							))}
+							<option value="Soluções integradas">Soluções integradas</option>
+						</select>
+					</label>
+					<label>
+						Mensagem
+						<textarea name="message" rows={3} placeholder="Como podemos ajudar?" required maxLength={5000} />
+					</label>
+					<label className="consent">
+						<input type="checkbox" required />{' '}
+						<span>
+							Concordo com o uso dos meus dados para responder a esta solicitação, conforme a{' '}
+							<a href="#privacidade">Política de privacidade</a>.
+						</span>
+					</label>
+					<button className="button primary" disabled={form.isSubmitting}>
+						{form.isSubmitting ? 'Enviando…' : 'Enviar solicitação'}
+					</button>
+					{form.isSuccess && (
+						<p className="form-feedback" role="status">
+							<CheckCircle2 size={19} /> Recebemos sua mensagem. Nossa equipe entrará em contato em breve.
+						</p>
+					)}
+					{form.isError && (
+						<p className="form-feedback" role="alert">
+							Não foi possível enviar. Tente novamente
+							{whatsappUrl ? (
+								<>
+									{' '}
+									ou fale conosco pelo <a href={whatsappUrl}>WhatsApp</a>.
+								</>
+							) : (
+								' ou fale conosco por telefone.'
+							)}
+							{Object.keys(form.fieldErrors).length > 0 && ' Preencha todos os campos obrigatórios corretamente.'}
+						</p>
+					)}
+				</form>
+			</div>
+			<details className="privacy" id="privacidade">
+				<summary>
+					Privacidade e proteção de dados <span>+</span>
+				</summary>
+				<p>
+					Os dados enviados neste formulário são armazenados de forma privada e utilizados para analisar sua
+					solicitação e entrar em contato sobre as soluções da Mais Empresas. Não são publicados no site. Envie
+					apenas as informações necessárias para o atendimento. Para solicitar acesso, correção ou exclusão,
+					utilize o formulário indicando sua solicitação na mensagem.
+				</p>
+			</details>
+		</section>
+	);
+}

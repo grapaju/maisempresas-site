@@ -1,0 +1,26 @@
+import { type RouteConfig, index, route } from '@react-router/dev/routes';
+
+export default [
+	index('routes/home.tsx'),
+	route('solucoes/:id', 'routes/solucao.tsx'),
+	route('login', 'routes/login.tsx'),
+	route('admin', 'routes/admin.tsx'),
+	route('admin/conteudo', 'routes/admin-conteudo.tsx'),
+	route('admin/seo', 'routes/admin-seo.tsx'),
+	route('admin/configuracoes', 'routes/admin-configuracoes.tsx'),
+	route('admin/usuarios', 'routes/admin-usuarios.tsx'),
+	route('admin/solucoes', 'routes/admin-solucoes.tsx'),
+	route('admin/provas', 'routes/admin-provas.tsx'),
+	route('admin/clientes', 'routes/admin-clientes.tsx'),
+	route('admin/certificacoes', 'routes/admin-certificacoes.tsx'),
+	route('admin/midia', 'routes/admin-midia.tsx'),
+	route('admin/videos', 'routes/admin-videos.tsx'),
+	route('cases', 'routes/cases.tsx'),
+	route('cases/:slug', 'routes/case-detail.tsx'),
+	route('midia', 'routes/midia.tsx'),
+	route('admin/faqs', 'routes/admin-faqs.tsx'),
+	route('sitemap.xml', 'routes/sitemap.xml.ts'),
+	route('robots.txt', 'routes/robots.txt.ts'),
+	route('api/health', 'routes/api.health.ts'),
+	route('api/*', 'routes/api.$.ts'),
+] satisfies RouteConfig;
