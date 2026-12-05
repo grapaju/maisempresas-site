@@ -4,6 +4,7 @@ import { useFormSubmission } from '@/hooks/use-form-submission';
 import { api } from '@/lib/api-client';
 import { trackEvent } from '@/lib/metrics';
 import type { SolutionRecord } from '@/data/site-defaults';
+import { PRIVACY_PATH } from '@/data/privacy-policy';
 
 export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRecord[]; whatsappUrl?: string }) {
 	const form = useFormSubmission({
@@ -77,7 +78,7 @@ export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRe
 						<input type="checkbox" required />{' '}
 						<span>
 							Concordo com o uso dos meus dados para responder a esta solicitação, conforme a{' '}
-							<a href="#privacidade">Política de privacidade</a>.
+							<a href={PRIVACY_PATH}>Política de privacidade</a>.
 						</span>
 					</label>
 					<button className="button primary" disabled={form.isSubmitting}>
@@ -109,10 +110,10 @@ export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRe
 					Privacidade e proteção de dados <span>+</span>
 				</summary>
 				<p>
-					Os dados enviados neste formulário são armazenados de forma privada e utilizados para analisar sua
+					Os dados enviados neste formulário são armazenados de forma privada e usados para analisar sua
 					solicitação e entrar em contato sobre as soluções da Mais Empresas. Não são publicados no site. Envie
-					apenas as informações necessárias para o atendimento. Para solicitar acesso, correção ou exclusão,
-					utilize o formulário indicando sua solicitação na mensagem.
+					apenas as informações necessárias. Para exercer seus direitos de acesso, correção ou exclusão,
+					escreva para contato@maisempresas.net. Saiba mais na <a href={PRIVACY_PATH}>Política de privacidade</a>.
 				</p>
 			</details>
 		</section>

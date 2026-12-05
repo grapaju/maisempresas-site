@@ -1,5 +1,6 @@
 import { useCookieBanner } from '@/hooks/use-cookie-banner';
 import { ShieldCheck } from 'lucide-react';
+import { PRIVACY_PATH } from '@/data/privacy-policy';
 
 export function CookieBanner() {
 	const banner = useCookieBanner();
@@ -12,8 +13,8 @@ export function CookieBanner() {
 				<div className="cookie-text">
 					<ShieldCheck size={22} />
 					<p>
-						Usamos cookies essenciais para o funcionamento do site e, com sua permissão, cookies de
-						análise para acompanhar as métricas de uso. Você pode aceitar, recusar ou personalizar.
+						Usamos cookies necessários para o funcionamento do site e, com a sua permissão, cookies de
+						análise para melhorar sua experiência. Saiba mais na <a href={PRIVACY_PATH}>Política de privacidade</a>.
 					</p>
 				</div>
 				{banner.isCustomizing && (
@@ -52,7 +53,7 @@ export function CookieBanner() {
 				)}
 				<div className="cookie-actions">
 					<button className="cookie-btn ghost" onClick={banner.rejectOptional}>
-						Recusar opcionais
+						Somente necessários
 					</button>
 					{banner.isCustomizing ? (
 						<button className="cookie-btn" onClick={banner.saveChoices}>

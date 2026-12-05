@@ -123,7 +123,7 @@ export const SOLUTION_CONTENT: Record<string, SolutionContent> = {
 				kicker: 'Privacidade e LGPD',
 				title: 'Privacidade tratada com seriedade.',
 				paragraphs: ['O serviço é desenvolvido sempre respeitando as diretrizes da Lei Geral de Proteção de Dados.'],
-				link: { href: '/#privacidade', label: 'Política de privacidade' },
+				link: { href: '/politica-de-privacidade', label: 'Política de privacidade' },
 			},
 			{
 				type: 'facts',

@@ -66,6 +66,9 @@ type Pages = {
   "/midia": {
     params: {};
   };
+  "/politica-de-privacidade": {
+    params: {};
+  };
   "/admin/faqs": {
     params: {};
   };
@@ -88,7 +91,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/solucoes/:id" | "/login" | "/admin" | "/admin/conteudo" | "/admin/seo" | "/admin/configuracoes" | "/admin/usuarios" | "/admin/solucoes" | "/admin/provas" | "/admin/clientes" | "/admin/certificacoes" | "/admin/midia" | "/admin/videos" | "/cases" | "/cases/:slug" | "/midia" | "/admin/faqs" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/solucoes/:id" | "/login" | "/admin" | "/admin/conteudo" | "/admin/seo" | "/admin/configuracoes" | "/admin/usuarios" | "/admin/solucoes" | "/admin/provas" | "/admin/clientes" | "/admin/certificacoes" | "/admin/midia" | "/admin/videos" | "/cases" | "/cases/:slug" | "/midia" | "/politica-de-privacidade" | "/admin/faqs" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -158,6 +161,10 @@ type RouteFiles = {
     id: "routes/midia";
     page: | "/midia";
   };
+  "routes/politica-de-privacidade.tsx": | {
+    id: "routes/politica-de-privacidade";
+    page: | "/politica-de-privacidade";
+  };
   "routes/admin-faqs.tsx": | {
     id: "routes/admin-faqs";
     page: | "/admin/faqs";
@@ -199,6 +206,7 @@ type RouteModules = {
   "routes/cases": typeof import("./src/routes/cases.tsx");
   "routes/case-detail": typeof import("./src/routes/case-detail.tsx");
   "routes/midia": typeof import("./src/routes/midia.tsx");
+  "routes/politica-de-privacidade": typeof import("./src/routes/politica-de-privacidade.tsx");
   "routes/admin-faqs": typeof import("./src/routes/admin-faqs.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");

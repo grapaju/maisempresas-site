@@ -539,6 +539,19 @@ h2 em, .about h2 em { color: inherit; }
 .case-card h3 a:hover { color: var(--brand-blue); }
 .button.on-dark { color: #fff; border-color: #fff; }
 .button.on-dark:hover { background: #fff; color: var(--brand-ink); border-color: #fff; }
+.policy-body { max-width: 820px; }
+.policy-body h2 { font-size: 26px; letter-spacing: -.02em; margin: 40px 0 12px; }
+.policy-body p, .policy-body li { font-size: 17px; line-height: 1.65; color: var(--brand-gray); }
+.policy-body ul { padding-left: 22px; margin: 0 0 14px; }
+.policy-body .policy-lead { font-size: 19px; color: var(--brand-ink); margin-top: 0; }
+.policy-body a, .cookie-text a { text-decoration: underline; color: var(--brand-blue); }
+.cookie-text a { color: inherit; }
+.policy-pending { background: #fff3bf; color: var(--brand-ink); padding: 0 4px; border-radius: 4px; }
+.policy-table { overflow-x: auto; margin: 12px 0 16px; border: 1px solid var(--brand-border); border-radius: 12px; }
+.policy-table table { border-collapse: collapse; width: 100%; min-width: 520px; }
+.policy-table th, .policy-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--brand-border); font-size: 15px; line-height: 1.5; }
+.policy-table thead th { background: var(--brand-blue); color: #fff; }
+.policy-table tbody tr:last-child td { border-bottom: 0; }
 .hero-tagline { margin: 0 0 14px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; color: var(--brand-ink); letter-spacing: -.01em; }
 .iceberg-art { flex-direction: column; min-height: 0; gap: 18px; }
 .iceberg-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

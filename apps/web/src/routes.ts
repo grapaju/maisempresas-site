@@ -18,6 +18,7 @@ export default [
 	route('cases', 'routes/cases.tsx'),
 	route('cases/:slug', 'routes/case-detail.tsx'),
 	route('midia', 'routes/midia.tsx'),
+	route('politica-de-privacidade', 'routes/politica-de-privacidade.tsx'),
 	route('admin/faqs', 'routes/admin-faqs.tsx'),
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
 	route('robots.txt', 'routes/robots.txt.ts'),
