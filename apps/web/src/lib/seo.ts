@@ -50,6 +50,12 @@ export const siteOriginFrom = (matches: readonly RouteMatchLike[]): string => {
 	return (root?.loaderData as { origin?: string } | undefined)?.origin ?? '';
 };
 
+export const siteNoindexFrom = (matches: readonly RouteMatchLike[]): boolean => {
+	const root = matches.find(match => match?.id === ROOT_ROUTE_ID);
+
+	return Boolean((root?.loaderData as { noindex?: boolean } | undefined)?.noindex);
+};
+
 export const absoluteUrl = (origin: string, target: string): string => {
 	if (/^https?:\/\//.test(target)) {
 		return target;
@@ -84,7 +90,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		tags.push({ property: 'og:image', content: imageUrl }, { name: 'twitter:image', content: imageUrl });
 	}
 
-	if (input.noindex) {
+	if (input.noindex || siteNoindexFrom(matches)) {
 		tags.push({ name: 'robots', content: 'noindex' });
 	}
 

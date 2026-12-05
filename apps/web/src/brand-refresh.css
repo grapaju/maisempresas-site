@@ -512,7 +512,7 @@ h2 em, .about h2 em { color: inherit; }
 .section-rail + .section-rail::before { content: ''; position: absolute; top: 0; left: max(32px, calc((100vw - 1136px) / 2)); right: max(32px, calc((100vw - 1136px) / 2)); height: 1px; background: linear-gradient(90deg, var(--brand-cyan), transparent 60%); opacity: .45; pointer-events: none; }
 .solution-page[data-solution='tecnologia'] .detail-hero { background-image: repeating-linear-gradient(118deg, transparent 0 38px, #0071a612 39px 40px), linear-gradient(180deg, #f2f8fc, #d6eefa); }
 .solution-page[data-solution='wifi'] .detail-hero { background-image: repeating-radial-gradient(circle at 88% 30%, transparent 0 30px, #0071a614 31px 32px), linear-gradient(180deg, #f2f8fc, #d6eefa); }
-.solution-page[data-solution='guias'] .detail-hero { background-image: repeating-radial-gradient(circle at 12% 110%, transparent 0 44px, #0071a612 45px 46px), linear-gradient(180deg, #f2f8fc, #d6eefa); }
+.solution-page[data-solution='guiar'] .detail-hero { background-image: repeating-radial-gradient(circle at 12% 110%, transparent 0 44px, #0071a612 45px 46px), linear-gradient(180deg, #f2f8fc, #d6eefa); }
 
 @media (max-width: 1000px) {
   .feature-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
@@ -539,3 +539,7 @@ h2 em, .about h2 em { color: inherit; }
 .case-card h3 a:hover { color: var(--brand-blue); }
 .button.on-dark { color: #fff; border-color: #fff; }
 .button.on-dark:hover { background: #fff; color: var(--brand-ink); border-color: #fff; }
+.hero-tagline { margin: 0 0 14px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; color: var(--brand-ink); letter-spacing: -.01em; }
+.iceberg-art { flex-direction: column; min-height: 0; gap: 18px; }
+.iceberg-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.iceberg-label, .iceberg-label-top, .iceberg-label-bottom { position: static; top: auto; right: auto; font-size: 12px; background: #fff; color: var(--brand-ink); border: 1px solid var(--brand-border); }

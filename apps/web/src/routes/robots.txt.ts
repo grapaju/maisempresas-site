@@ -1,5 +1,6 @@
 import type { Route } from './+types/robots.txt';
 import { siteOrigin } from '@/lib/site-origin.server';
+import { isStaging } from '@/lib/site-env.server';
 
 /**
  * Hostinger-provided hosts: the editor sandbox preview, and the domain a site is
@@ -96,7 +97,7 @@ export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
 	const { hostname } = new URL(origin);
 	const isUnpublished = UNPUBLISHED_HOST_SUFFIXES.some(suffix => hostname.endsWith(suffix));
-	const lines = isUnpublished
+	const lines = isUnpublished || isStaging()
 		? ['User-agent: *', 'Disallow: /']
 		: publishedRules(origin);
 

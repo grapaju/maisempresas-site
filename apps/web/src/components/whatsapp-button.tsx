@@ -1,11 +1,10 @@
 import { useLocation, useRouteLoaderData } from 'react-router';
 import { MessageCircle } from 'lucide-react';
+import { SOLUTION_LINKS } from '@/data/site-links';
 
-const MESSAGES: Record<string, string> = {
-	'/solucoes/wifi': 'Olá! Vim pela página da MAIS Wi-Fi e gostaria de uma proposta.',
-	'/solucoes/tecnologia': 'Olá! Vim pela página da MAIS Tecnologia e gostaria de uma proposta.',
-	'/solucoes/guias': 'Olá! Vim pela página da MAIS GuIAr e gostaria de uma proposta.',
-};
+const MESSAGES: Record<string, string> = Object.fromEntries(
+	SOLUTION_LINKS.map((s) => [s.href, `Olá! Vim pela página da ${s.label} e gostaria de uma proposta.`]),
+);
 
 const DEFAULT_MESSAGE = 'Olá! Vim pelo site da Mais Empresas e gostaria de falar com a equipe.';
 

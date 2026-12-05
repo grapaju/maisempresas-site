@@ -16,6 +16,8 @@ import {
 	type SolutionRecord,
 } from '@/data/site-defaults';
 import { solutions as staticSolutions } from '@/data/solutions';
+import { SUPPORT_PORTAL_URL, WHATSAPP_PHONE } from '@/data/support-config';
+import { whatsappUrl } from '@/lib/contact-links';
 import { Hero } from '@/components/home/hero';
 import { StatsBand } from '@/components/home/stats-band';
 import { ModelProject } from '@/components/home/model-project';
@@ -98,6 +100,9 @@ export default function HomePage({ loaderData }: Route.ComponentProps) {
 		model_figures: merged.model_figures?.length ? merged.model_figures : DEFAULT_SETTINGS.model_figures,
 	};
 
+	const whatsapp = s.whatsapp_url || whatsappUrl({ phone: WHATSAPP_PHONE });
+	const clientArea = s.client_area_url || SUPPORT_PORTAL_URL;
+
 	return (
 		<main>
 			<Hero settings={s} />
@@ -110,8 +115,8 @@ export default function HomePage({ loaderData }: Route.ComponentProps) {
 			<Partners clients={clients} partners={partners} />
 			<Press items={press} />
 			<VideoBand video={videos[0]} />
-			<Support clientAreaUrl={s.client_area_url} whatsappUrl={s.whatsapp_url} />
-			<Contact solutions={solutions as SolutionRecord[]} whatsappUrl={s.whatsapp_url} />
+			<Support clientAreaUrl={clientArea} whatsappUrl={whatsapp} phone={s.contact_phone} />
+			<Contact solutions={solutions as SolutionRecord[]} whatsappUrl={whatsapp} />
 		</main>
 	);
 }

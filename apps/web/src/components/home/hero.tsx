@@ -1,11 +1,15 @@
 import type { SiteSettings } from '@/data/site-defaults';
 
+/** Frase aprovada que aparece no topo da home, acima do título. */
+const HERO_TAGLINE = 'Um mundo mais conectado, seguro e sustentável.';
+
 export function Hero({ settings: s }: { settings: SiteSettings }) {
 	return (
 		<section className="hero" id="inicio">
 			<div className="hero-heading">
 				<div className="hero-copy">
 					<p className="eyebrow">{s.hero_eyebrow}</p>
+					<p className="hero-tagline">{HERO_TAGLINE}</p>
 					<h1>{s.hero_title} <em>{s.hero_title_em}</em>{s.hero_title_end}</h1>
 					<p className="hero-subtitle">{s.hero_subtitle}</p>
 					<div className="hero-actions">
@@ -21,8 +25,10 @@ export function Hero({ settings: s }: { settings: SiteSettings }) {
 						<line x1="0" y1="150" x2="400" y2="150" stroke="#0071A6" strokeWidth="3" />
 						<circle cx="248" cy="28" r="9" fill="none" stroke="#27AAE1" strokeWidth="4" />
 					</svg>
-					<span className="iceberg-label iceberg-label-top">Acima: conectividade</span>
-					<span className="iceberg-label iceberg-label-bottom">Abaixo: tudo integrado</span>
+					<div className="iceberg-legend">
+						<span className="iceberg-label iceberg-label-top">Acima: conectividade</span>
+						<span className="iceberg-label iceberg-label-bottom">Abaixo: tudo integrado</span>
+					</div>
 				</div>
 			</div>
 		</section>

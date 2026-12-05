@@ -1,5 +1,6 @@
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
+import { SOLUTION_SLUGS, solutionPath } from '@/data/site-links';
 import { listProofs, listSolutions } from '@/lib/content.server';
 
 type SitemapEntry = {
@@ -60,7 +61,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 		{ path: '/' },
 		{ path: '/cases' },
 		{ path: '/midia' },
-		...(dynamic.length ? dynamic : ['tecnologia', 'wifi', 'guias'].map(slug => ({ path: `/solucoes/${slug}` }))),
+		...(dynamic.length ? dynamic : Object.values(SOLUTION_SLUGS).map(slug => ({ path: solutionPath(slug) }))),
 	];
 
 	return new Response(serializeSitemap(origin, entries), {

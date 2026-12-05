@@ -1,5 +1,7 @@
 /** Public, read-only content queries for page loaders. */
 import { db, ensureDatabase } from '@/lib/db.server';
+import { whatsappUrl } from '@/lib/contact-links';
+import { SUPPORT_PORTAL_URL, WHATSAPP_PHONE } from '@/data/support-config';
 
 type Row = Record<string, unknown> & { id: string };
 
@@ -49,8 +51,8 @@ export const getSharedSettings = async (): Promise<SharedSettings> => {
 		footerLine2: String(row?.footer_tagline_2 ?? ''),
 		contactEmail: String(row?.contact_email ?? ''),
 		contactPhone: String(row?.contact_phone ?? ''),
-		whatsappUrl: String(row?.whatsapp_url ?? ''),
-		clientAreaUrl: String(row?.client_area_url ?? ''),
+		whatsappUrl: String(row?.whatsapp_url ?? '') || whatsappUrl({ phone: WHATSAPP_PHONE }),
+		clientAreaUrl: String(row?.client_area_url ?? '') || SUPPORT_PORTAL_URL,
 	};
 
 	sharedCache = { at: Date.now(), value };

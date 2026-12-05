@@ -1,3 +1,5 @@
+import { VISIBLE_STATS } from '@/data/stats-config';
+
 export type Audience = { strong: string; span: string };
 
 export type Figure = { value: string; label: string };
@@ -58,25 +60,20 @@ export type SolutionRecord = {
 	seo_description?: string;
 };
 
-export const heroImage =
-	'https://images.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/7c811820-d4b2-41f5-8dea-40b6dd33e5af.png';
+export const heroImage = '/img/og-home.jpg';
 
 /** Valores iniciais dos blocos de números, projeto modelo, vídeo e links de atendimento. */
 export const BLOCK_DEFAULTS = {
-	stats: [
-		{ value: '20 anos', label: 'de atuação em todo o Brasil' },
-		{ value: '858', label: 'lotes conectados no Jardins de Monet' },
-		{ value: '425', label: 'veículos com gravador MDVR' },
-		{ value: '30 mil', label: 'acessos Wi-Fi por dia em Maringá' },
-	] as Figure[],
+	stats: VISIBLE_STATS,
 	model_title: 'Jardins de Monet Thermas Residence',
 	model_text:
 		'Em Maringá (PR), uma rede única de telecomunicações e segurança para um empreendimento de 858 lotes.',
 	model_figures: [
 		{ value: '858', label: 'lotes' },
 		{ value: '2', label: 'clubes' },
+		// TODO(confirmar): "100 pontos de segurança" (se for contagem de câmeras, deve sair).
 		{ value: '100', label: 'pontos de segurança' },
-		{ value: '50', label: 'hotspots Wi-Fi' },
+		// TODO(confirmar): "50 hotspots Wi-Fi" oculto; o plano prevê a retirada de APs do Monet.
 	] as Figure[],
 	client_area_url: '',
 	whatsapp_url: '',
@@ -104,7 +101,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 	about_lead:
 		'Projetamos, executamos e promovemos a inovação e a integração de telecomunicações, segurança e telemetria.',
 	about_body: [
-		'Fundado em 2006 e com atuação em todo o Brasil, a Mais Empresas reúne soluções integradas, equipamentos de qualidade e projetos e instalações executados por profissionais treinados e certificados.',
+		'Fundada em 2006 e com atuação em todo o Brasil, a Mais Empresas reúne soluções integradas, equipamentos de qualidade e projetos e instalações executados por profissionais treinados e certificados.',
 		'Nosso propósito é transformar vidas, possibilitando acesso à informação, comunicação, segurança e medições em tempo real.',
 	],
 	about_link: 'Conheça o que podemos fazer juntos',

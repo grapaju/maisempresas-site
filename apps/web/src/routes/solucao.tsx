@@ -1,6 +1,8 @@
+import { redirect } from 'react-router';
 import type { Route } from './+types/solucao';
 import { seo, siteOriginFrom } from '@/lib/seo';
 import { solutionLogo } from '@/data/solutions';
+import { LEGACY_SOLUTION_SLUGS, solutionPath } from '@/data/site-links';
 import type { Proof } from '@/data/content-types';
 import { getSolutionBySlug, listFaqs, listProofs } from '@/lib/content.server';
 import { heroImage, type SolutionRecord } from '@/data/site-defaults';
@@ -9,6 +11,10 @@ import { SolutionPage } from '@/components/solucao/solution-page';
 type FaqItem = { id: string; question: string; answer: string };
 
 export async function loader({ params }: Route.LoaderArgs) {
+	const current = LEGACY_SOLUTION_SLUGS[params.id];
+
+	if (current) throw redirect(solutionPath(current), 301);
+
 	const solution = await getSolutionBySlug<SolutionRecord>(params.id).catch(() => null);
 
 	if (!solution) throw new Response('Solução não encontrada', { status: 404 });

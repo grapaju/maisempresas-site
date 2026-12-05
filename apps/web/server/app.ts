@@ -21,7 +21,7 @@ const canonicalOrigin = (process.env.CANONICAL_ORIGIN ?? '').replace(/\/$/, '');
 
 app.use((request, response, next) => {
 	if (canonicalOrigin && legacyHosts.includes(request.hostname.toLowerCase())) {
-		response.redirect(301, ``);
+		response.redirect(301, `${canonicalOrigin}${request.originalUrl}`);
 
 		return;
 	}

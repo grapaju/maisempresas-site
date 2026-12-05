@@ -17,6 +17,7 @@ import { CookieBanner } from '@/components/cookie-banner';
 import { MetricsTracker } from '@/components/metrics-tracker';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 import { siteOrigin } from '@/lib/site-origin.server';
+import { isStaging } from '@/lib/site-env.server';
 import { getSharedSettings } from '@/lib/content.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 
@@ -47,11 +48,11 @@ export const links: Route.LinksFunction = () => [
 export async function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
 	const shared = await getSharedSettings();
+	const headers: Record<string, string> = { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` };
 
-	return data(
-		{ origin, ...shared },
-		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` } },
-	);
+	if (isStaging()) headers['X-Robots-Tag'] = 'noindex, nofollow';
+
+	return data({ origin, noindex: isStaging(), ...shared }, { headers });
 }
 
 /**

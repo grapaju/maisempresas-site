@@ -16,7 +16,8 @@ export type Section =
 	| { type: 'image-text'; kicker?: string; title: string; paragraphs: string[]; image: string; alt: string; bullets?: string[] }
 	| { type: 'table'; kicker?: string; title: string; intro?: string; columns: string[]; rows: string[][]; note?: string }
 	| { type: 'facts'; kicker?: string; title: string; paragraphs: string[]; facts: { value: string; label: string }[]; list?: { title: string; items: string[] } }
-	| { type: 'infographic'; kicker?: string; title: string; paragraphs: string[]; image: string; alt: string; chips?: string[] };
+	| { type: 'infographic'; kicker?: string; title: string; paragraphs: string[]; image?: string; alt?: string; chips?: string[] }
+	| { type: 'energy' };
 
 export type SolutionContent = {
 	/** Título e texto da seção "A solução". */
@@ -27,19 +28,6 @@ export type SolutionContent = {
 	sections: Section[];
 	/** Seções que ficam depois dos projetos realizados e antes do fechamento. */
 	closing: { title: string; button: string };
-};
-
-const energy: Section = {
-	type: 'cards',
-	kicker: 'Sustentabilidade',
-	title: 'Energia limpa e autônoma',
-	intro: 'Sustentabilidade e custo-benefício também fazem parte da solução, com sistemas de geração solar e eólica.',
-	columns: 3,
-	cards: [
-		{ title: 'OMNIFLOW', text: 'Sistema híbrido de geração de energia solar e eólica para uso residencial, comercial, telecomunicações, Wi-Fi e iluminação urbana.' },
-		{ title: 'OMNILED', text: 'Plataforma de iluminação autônoma (off grid) com turbina eólica silenciosa e células fotovoltaicas, com sensor de presença. Pode alimentar Wi-Fi, câmeras IP e estações meteorológicas.' },
-		{ title: 'Gerador fotovoltaico', text: 'Painéis conectados à rede: o excedente vira créditos de energia para usar à noite ou nos meses seguintes.' },
-	],
 };
 
 export const SOLUTION_CONTENT: Record<string, SolutionContent> = {
@@ -101,7 +89,7 @@ export const SOLUTION_CONTENT: Record<string, SolutionContent> = {
 					{ label: 'Operadoras de telecomunicações', icon: 'radio' },
 				],
 			},
-			energy,
+			{ type: 'energy' },
 		],
 		closing: { title: 'Vamos planejar a rede do seu empreendimento?', button: 'Falar com um especialista' },
 	},
@@ -147,25 +135,27 @@ export const SOLUTION_CONTENT: Record<string, SolutionContent> = {
 				facts: [{ value: '30 mil', label: 'acessos por dia' }],
 				list: {
 					title: 'Locais atendidos',
-					items: ['Aeroporto', 'Mercadão', 'Fratello', 'Terminal Intermodal', 'Terminais de Apucarana', 'Jardins de Monet', 'Clube Hípico', 'Praças públicas'],
+					// TODO(confirmar autorização/lista): Mercadão, Fratello, Terminais de Apucarana, Jardins de Monet e Clube Hípico ficam ocultos até a confirmação.
+					items: ['Aeroporto', 'Terminal Intermodal', 'Praças públicas'],
 				},
 			},
 		],
 		closing: { title: 'Quer levar Wi-Fi para o seu espaço?', button: 'Falar com a equipe de Wi-Fi' },
 	},
 
-	guias: {
+	guiar: {
 		solutionTitle: 'Imagens que viram informação.',
 		solutionText: [
 			'Amplie a visão sobre a operação veicular com imagens embarcadas e análise inteligente de vídeo. O MDVR registra o que acontece no veículo; a inteligência artificial ajuda a acompanhar a operação e apoiar decisões.',
 		],
 		heroImage: { src: '/img/mdvr-mv00.jpg', alt: 'Gravador de vídeo veicular MAIS, com entradas para quatro câmeras, GPS, 3G/4G e Wi-Fi' },
 		sections: [
+			// TODO(confirmar): seção "O que a IA enxerga" fica fora do ar até o cliente definir os itens detectados, com exemplos reais.
 			{
 				type: 'cards',
 				kicker: 'Gravador veicular MAIS (MV00)',
-				title: 'MDVR: o gravador de vídeo feito para a estrada.',
-				intro: 'A série Mais Veicular (MV00) foi desenvolvida especialmente para veículos. É robusta, de fácil instalação, de manutenção simplificada e de alta confiabilidade.',
+				title: 'Feito para veículos',
+				intro: 'MDVR: o gravador de vídeo feito para a estrada. A série Mais Veicular (MV00) foi desenvolvida especialmente para veículos. É robusta, de fácil instalação, de manutenção simplificada e de alta confiabilidade.',
 				columns: 3,
 				cards: [
 					{ title: 'Câmeras', text: 'Até 4 canais a 25 FPS: 720p (AHD) ou 1080p (IP).', icon: 'camera' },
@@ -211,6 +201,6 @@ export const SOLUTION_CONTENT: Record<string, SolutionContent> = {
 				],
 			},
 		],
-		closing: { title: 'Quer levar inteligência à sua frota?', button: 'Falar com a equipe de GuIAs' },
+		closing: { title: 'Quer levar inteligência à sua frota?', 		button: 'Falar com a equipe de GuIAr' },
 	},
 };

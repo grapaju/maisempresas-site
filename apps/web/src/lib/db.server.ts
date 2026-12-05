@@ -8,8 +8,7 @@ import { hashPassword } from '@/lib/auth.server';
 import { BLOCK_DEFAULTS } from '@/data/site-defaults';
 
 const ADMIN_EMAIL = 'grapaju@gmail.com';
-const HERO =
-	'https://images.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/7c811820-d4b2-41f5-8dea-40b6dd33e5af.png';
+const HERO = '/img/og-home.jpg';
 
 let pool: pg.Pool | undefined;
 
@@ -28,6 +27,9 @@ export const db = (): pg.Pool => {
 export const newId = (): string => randomBytes(8).toString('hex').slice(0, 15);
 
 const seedId = (key: string): string => createHash('sha256').update(key).digest('hex').slice(0, 15);
+
+/** O id da solução GuIAr foi criado quando o slug ainda era "guias"; o id não muda com o slug. */
+const solutionSeedId = (slug: string): string => seedId(`solutions:${slug === 'guiar' ? 'guias' : slug}`);
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -226,7 +228,7 @@ const settingsSeed = {
 	about_lead:
 		'Projetamos, executamos e promovemos a inovação e a integração de telecomunicações, segurança e telemetria.',
 	about_body: [
-		'Fundado em 2006 e com atuação em todo o Brasil, a Mais Empresas reúne soluções integradas, equipamentos de qualidade e projetos e instalações executados por profissionais treinados e certificados.',
+		'Fundada em 2006 e com atuação em todo o Brasil, a Mais Empresas reúne soluções integradas, equipamentos de qualidade e projetos e instalações executados por profissionais treinados e certificados.',
 		'Nosso propósito é transformar vidas, possibilitando acesso à informação, comunicação, segurança e medições em tempo real.',
 	],
 	about_link: 'Conheça o que podemos fazer juntos',
@@ -255,7 +257,7 @@ const solutionSeeds = [
 		slug: 'tecnologia',
 		number: '01',
 		name: 'MAIS Tecnologia',
-		logo: 'https://horizons-cdn.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/2c5830f84b347c4f1ca9fd2f202318f8.jpg',
+		logo: '/logos/logo-tecnologia-colorido.svg',
 		tagline: 'A base para um mundo conectado.',
 		description: 'Infraestrutura de telecomunicações e segurança integrada para ambientes mais conectados e protegidos.',
 		items: [
@@ -275,7 +277,7 @@ const solutionSeeds = [
 		slug: 'wifi',
 		number: '02',
 		name: 'MAIS Wi-Fi',
-		logo: 'https://horizons-cdn.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/b2ef570ed4c715320c28147fe8eabce5.jpg',
+		logo: '/logos/logo-wifi-colorido.svg',
 		tagline: 'Conexões que aproximam marcas e pessoas.',
 		description: 'Wi-Fi gratuito e gerenciado, com marketing embarcado e atenção à privacidade em cada conexão.',
 		items: ['Wi-Fi gratuito e gerenciado', 'Marketing embarcado', 'Relacionamento com o público', 'Conformidade com a LGPD'],
@@ -286,16 +288,16 @@ const solutionSeeds = [
 		sort: 2,
 	},
 	{
-		slug: 'guias',
+		slug: 'guiar',
 		number: '03',
 		name: 'MAIS GuIAr',
-		logo: 'https://horizons-cdn.hostinger.com/a59e9613-d6bf-421a-9664-11ec06d6952b/4bd6aae14507f81e56463e82c3cb35b7.jpg',
+		logo: '/logos/logo-guiar.jpg',
 		tagline: 'Mais inteligência em cada trajeto.',
 		description: 'Monitoramento veicular que combina MDVR e análise de vídeo por inteligência artificial.',
 		items: ['Monitoramento veicular', 'Gravação embarcada com MDVR', 'Análise de vídeo por IA', 'Visibilidade da operação'],
 		detail:
 			'Amplie a visão sobre a operação veicular com imagens embarcadas e análise inteligente de vídeo. Tecnologia para apoiar decisões e o acompanhamento dos trajetos.',
-		cta_text: 'Converse com a equipe de GuIAs',
+		cta_text: 'Converse com a equipe de GuIAr',
 		cta_link: '/#contato',
 		sort: 3,
 	},
@@ -325,7 +327,7 @@ const faqSeeds: { slug: string; items: [string, string, boolean?][] }[] = [
 		],
 	},
 	{
-		slug: 'guias',
+		slug: 'guiar',
 		items: [
 			['O que é um gravador MDVR?', 'É um gravador de vídeo feito para veículos. Ele registra as imagens das câmeras em SD Card e/ou disco rígido, com GPS e conexão para acesso remoto.'],
 			['Como funciona a análise de vídeo por IA?', 'Resposta a definir com o cliente: o que o sistema detecta e como o alerta chega ao gestor.', true],
@@ -355,7 +357,7 @@ const solutionTexts = [
 		seoDescription: 'Wi-Fi gratuito e gerenciado para espaços públicos e privados, com comunicação da marca e conformidade com a LGPD.',
 	},
 	{
-		slug: 'guias',
+		slug: 'guiar',
 		tagline: 'Mais inteligência em cada trajeto.',
 		description: 'Monitoramento veicular que combina gravador embarcado (MDVR) e análise de vídeo por inteligência artificial.',
 		seoTitle: 'MAIS GuIAr | Monitoramento veicular com MDVR e análise de vídeo por IA',
@@ -373,11 +375,13 @@ const seed = async (pool: pg.Pool) => {
 		Object.values(settings).map((value) => (typeof value === 'object' ? JSON.stringify(value) : value)),
 	);
 
+	await pool.query(`UPDATE solutions SET slug = 'guiar', updated = now() WHERE slug = 'guias'`);
+
 	for (const s of solutionSeeds) {
 		await pool.query(
 			`INSERT INTO solutions (id, slug, number, name, logo, tagline, description, items, detail, cta_text, cta_link, sort)
 			 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) ON CONFLICT DO NOTHING`,
-			[seedId(`solutions:${s.slug}`), s.slug, s.number, s.name, s.logo, s.tagline, s.description,
+			[solutionSeedId(s.slug), s.slug, s.number, s.name, s.logo, s.tagline, s.description,
 				JSON.stringify(s.items), s.detail, s.cta_text, s.cta_link, s.sort],
 		);
 	}
@@ -396,7 +400,7 @@ const seed = async (pool: pg.Pool) => {
 			for (const [index, [question, answer, draft]] of group.items.entries()) {
 				await pool.query(
 					`INSERT INTO faqs (id, question, answer, solution, sort, is_example) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,
-					[seedId(`faqs2:${group.slug}:${index}`), question, answer, seedId(`solutions:${group.slug}`), index + 1, Boolean(draft)],
+					[seedId(`faqs2:${group.slug}:${index}`), question, answer, solutionSeedId(group.slug), index + 1, Boolean(draft)],
 				);
 			}
 		}
@@ -416,6 +420,50 @@ const seed = async (pool: pg.Pool) => {
 
 		await pool.query(`INSERT INTO app_flags (key) VALUES ('solutions_docs_v1') ON CONFLICT DO NOTHING`);
 	}
+
+	// Correções da homologação: aplicadas uma única vez, também sobre bancos já preenchidos.
+	const fixesApplied = await pool.query(`SELECT 1 FROM app_flags WHERE key = 'homologacao_v1'`);
+
+	if (!fixesApplied.rowCount) {
+		await pool.query(
+			`UPDATE site_settings SET
+				stats = $1::jsonb,
+				model_figures = $2::jsonb,
+				about_body = replace(about_body::text, 'Fundado em 2006', 'Fundada em 2006')::jsonb,
+				seo_image = CASE WHEN seo_image LIKE '%hostinger.com%' THEN $3 ELSE seo_image END,
+				hero_image = CASE WHEN hero_image LIKE '%hostinger.com%' THEN $3 ELSE hero_image END,
+				updated = now()`,
+			[JSON.stringify(BLOCK_DEFAULTS.stats), JSON.stringify(BLOCK_DEFAULTS.model_figures), HERO],
+		);
+
+		for (const [slug, logo] of [
+			['tecnologia', '/logos/logo-tecnologia-colorido.svg'],
+			['wifi', '/logos/logo-wifi-colorido.svg'],
+			['guiar', '/logos/logo-guiar.jpg'],
+		]) {
+			await pool.query(`UPDATE solutions SET logo = $2, updated = now() WHERE slug = $1 AND logo LIKE '%hostinger.com%'`, [slug, logo]);
+		}
+
+		await pool.query(
+			`UPDATE experience_proofs
+			 SET metrics = (SELECT COALESCE(jsonb_agg(m), '[]'::jsonb) FROM jsonb_array_elements(metrics) m WHERE m->>'label' NOT ILIKE '%hotspot%'),
+				 updated = now()
+			 WHERE slug = 'jardins-de-monet'`,
+		);
+
+		// Logos que estavam sem nome. Os demais "Parceiro N" continuam aguardando a lista de nomes.
+		for (const [oldName, name, kind] of [
+			['Parceiro 13', 'CREA-PR', 'certificacao'],
+			['Parceiro 16', 'Anatel', 'certificacao'],
+			['Parceiro 14', 'Polícia Civil do Paraná', 'parceiro'],
+			['Parceiro 15', 'Exército Brasileiro', 'parceiro'],
+		]) {
+			await pool.query(`UPDATE partners SET name = $2, kind = $3, updated = now() WHERE name = $1`, [oldName, name, kind]);
+		}
+
+		await pool.query(`INSERT INTO app_flags (key) VALUES ('homologacao_v1') ON CONFLICT DO NOTHING`);
+	}
+
 	const adminPassword = process.env.ADMIN_PASSWORD;
 
 	if (adminPassword) {

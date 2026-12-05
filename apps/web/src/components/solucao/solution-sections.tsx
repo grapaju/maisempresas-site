@@ -22,6 +22,7 @@ import {
 	type LucideIcon,
 } from 'lucide-react';
 import type { Card, Section } from '@/data/solution-content';
+import { EnergySection } from '@/components/solucao/energy-section';
 
 const ICONS: Record<string, LucideIcon> = {
 	wifi: Wifi, tv: Tv, phone: Phone, camera: Camera, gauge: Gauge, layout: LayoutDashboard, shield: ShieldCheck, key: KeyRound,
@@ -209,7 +210,7 @@ export function SolutionSection({ section, tone }: { section: Section; tone: 'wh
 		case 'infographic':
 			return (
 				<section className={className}>
-					<div className="image-text">
+					<div className={section.image ? 'image-text' : 'text-only'}>
 						<div>
 							<Heading kicker={section.kicker} title={section.title} />
 							{section.paragraphs.map((p) => (
@@ -226,9 +227,11 @@ export function SolutionSection({ section, tone }: { section: Section; tone: 'wh
 								</>
 							)}
 						</div>
-						<img className="infographic" src={section.image} alt={section.alt} loading="lazy" />
+						{section.image && <img className="infographic" src={section.image} alt={section.alt ?? ''} loading="lazy" />}
 					</div>
 				</section>
 			);
+		case 'energy':
+			return <EnergySection className={className} />;
 	}
 }

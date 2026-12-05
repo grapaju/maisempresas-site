@@ -1,4 +1,5 @@
 import { ArrowUpRight, Building2, ShieldCheck, Truck, Wifi } from 'lucide-react';
+import { SOLUTION_SLUGS, solutionPath } from '@/data/site-links';
 
 type Need = {
 	icon: typeof Wifi;
@@ -12,25 +13,25 @@ const NEEDS: Need[] = [
 		icon: Building2,
 		title: 'Tenho um empreendimento ou condomínio',
 		desc: 'Rede de fibra, câmeras, controle de acesso e Wi-Fi na mesma infraestrutura.',
-		href: '/solucoes/tecnologia',
+		href: solutionPath(SOLUTION_SLUGS.tecnologia),
 	},
 	{
 		icon: Wifi,
 		title: 'Quero Wi-Fi para o meu espaço ou a minha marca',
 		desc: 'Wi-Fi gerenciado, com comunicação da marca e conformidade com a LGPD.',
-		href: '/solucoes/wifi',
+		href: solutionPath(SOLUTION_SLUGS.wifi),
 	},
 	{
 		icon: Truck,
 		title: 'Preciso monitorar minha frota',
 		desc: 'Gravação embarcada, GPS e análise de vídeo com inteligência artificial.',
-		href: '/solucoes/guias',
+		href: solutionPath(SOLUTION_SLUGS.guiar),
 	},
 	{
 		icon: ShieldCheck,
 		title: 'Preciso de segurança e controle de acesso',
 		desc: 'CFTV, controle de acesso e proteção perimetral.',
-		href: '/solucoes/tecnologia',
+		href: solutionPath(SOLUTION_SLUGS.tecnologia),
 	},
 ];
 export function NeedSelector() {
