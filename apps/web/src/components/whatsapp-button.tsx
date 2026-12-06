@@ -28,7 +28,7 @@ export function WhatsAppButton() {
 	}
 
 	return (
-		<a className="whatsapp-float" href={href} target="_blank" rel="noreferrer" aria-label="Falar pelo WhatsApp">
+		<a className="whatsapp-float" href={href} target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
 			<MessageCircle size={26} />
 			<span>WhatsApp</span>
 		</a>

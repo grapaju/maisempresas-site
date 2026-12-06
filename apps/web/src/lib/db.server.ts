@@ -175,6 +175,9 @@ ALTER TABLE experience_proofs
 	ADD COLUMN IF NOT EXISTS result text NOT NULL DEFAULT '',
 	ADD COLUMN IF NOT EXISTS metrics jsonb NOT NULL DEFAULT '[]',
 	ADD COLUMN IF NOT EXISTS featured boolean NOT NULL DEFAULT false;
+ALTER TABLE contacts
+	ADD COLUMN IF NOT EXISTS consent_text text NOT NULL DEFAULT '',
+	ADD COLUMN IF NOT EXISTS consent_at timestamptz;
 CREATE TABLE IF NOT EXISTS clients (
 	id text PRIMARY KEY,
 	name text NOT NULL,

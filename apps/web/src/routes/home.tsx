@@ -52,14 +52,14 @@ export async function loader() {
 		sort: i + 1,
 	})) as SolutionRecord[];
 
-	return { settings, solutions: solutions.length ? solutions : fallbackSolutions, proofs, clients, partners, press, videos };
+	// O e-mail de contato não vai nos dados da página (evita coleta por robôs); o rodapé o recebe codificado.
+	return { settings: settings ? { ...settings, contact_email: '' } : settings, solutions: solutions.length ? solutions : fallbackSolutions, proofs, clients, partners, press, videos };
 }
 
 export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	const s = (loaderData?.settings ?? null) as Partial<SiteSettings> | null;
 	const origin = siteOriginFrom(matches);
 	const phone = (s?.contact_phone ?? DEFAULT_SETTINGS.contact_phone).trim();
-	const email = (s?.contact_email ?? DEFAULT_SETTINGS.contact_email).trim();
 
 	return seo({ matches, location }, {
 		title: s?.seo_title || DEFAULT_SETTINGS.seo_title,
@@ -82,9 +82,8 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 				description: 'Soluções de tecnologia, conectividade e monitoramento veicular.',
 				foundingDate: '2006',
 				areaServed: 'BR',
-				email: email || undefined,
 				contactPoint: phone
-					? [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: phone, email: email || undefined, availableLanguage: 'pt-BR' }]
+					? [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: phone, availableLanguage: 'pt-BR' }]
 					: undefined,
 			},
 		],

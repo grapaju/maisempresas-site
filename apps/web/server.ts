@@ -46,6 +46,13 @@ const app = express();
 const httpServer = createServer(app);
 
 app.disable('x-powered-by');
+// Homologação: também os arquivos estáticos (JS, CSS, imagens) saem com X-Robots-Tag.
+if ((process.env.SITE_ENV ?? '').trim().toLowerCase() === 'staging') {
+	app.use((_request, response, next) => {
+		response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+		next();
+	});
+}
 app.use(compression());
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {

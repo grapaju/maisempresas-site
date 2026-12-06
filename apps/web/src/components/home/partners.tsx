@@ -14,7 +14,7 @@ function LogoStrip({ title, items }: { title: string; items: { id: string; name:
 				{shown.map((i) => (
 					<li key={i.id}>
 						{i.link ? (
-							<a href={i.link} target="_blank" rel="noreferrer" aria-label={i.name}>
+							<a href={i.link} target="_blank" rel="noopener noreferrer" aria-label={i.name}>
 								<img src={logoImage(i.logo)} alt={i.name} loading="lazy" />
 							</a>
 						) : (

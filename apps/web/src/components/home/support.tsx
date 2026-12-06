@@ -18,7 +18,7 @@ export function Support({ clientAreaUrl, whatsappUrl, phone }: { clientAreaUrl: 
 				</div>
 				<div className="support-actions">
 					{clientAreaUrl && <a className="button primary" href={clientAreaUrl}>Acessar o {SUPPORT_BUTTON_LABEL}</a>}
-					{whatsappUrl && <a className={`button ${clientAreaUrl ? 'secondary' : 'primary'}`} href={whatsappUrl} target="_blank" rel="noreferrer">Falar no WhatsApp</a>}
+					{whatsappUrl && <a className={`button ${clientAreaUrl ? 'secondary' : 'primary'}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>}
 					{tel && <a className="button secondary" href={tel}>Ligar: {phone}</a>}
 					{!clientAreaUrl && !whatsappUrl && !tel && <a className="button primary" href="/#contato">Falar com o atendimento</a>}
 				</div>

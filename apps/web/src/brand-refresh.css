@@ -600,3 +600,81 @@ h2 em, .about h2 em { color: inherit; }
   .berg-label { position: static; width: 100%; padding-left: 14px; border-left: 3px solid #27aae1; animation-delay: 0s; }
   .berg-label-bottom { border-left-color: #0071a6; }
 }
+
+/* Revisão de responsividade e acessibilidade */
+:root { --brand-blue-text: #006394; --focus-ring: #0071a6; }
+
+/* Cabeçalho: o logo tem folga lateral dentro da caixa; alinhar à esquerda para ficar na mesma margem do conteúdo */
+.site-header .brand-image img { object-position: left center; }
+.site-header { gap: 12px; }
+.header-actions { flex: none; }
+
+/* Formulário de contato: título e formulário empilhados abaixo de 1100px */
+@media (max-width: 1099px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .contact-grid > div > p { max-width: none; margin-bottom: 0; }
+}
+@media (min-width: 600px) and (max-width: 767px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+input::placeholder, textarea::placeholder { color: #5b6770; opacity: 1; }
+select:invalid { color: #5b6770; }
+.consent { font-size: 14px; line-height: 1.5; gap: 12px; min-height: 44px; cursor: pointer; align-items: flex-start; }
+.consent input { width: 22px; height: 22px; min-height: 22px; margin-top: 1px; cursor: pointer; }
+.consent a { text-underline-offset: 2px; }
+
+/* Grids de cards: sem card órfão quando há duas colunas */
+@media (min-width: 600px) and (max-width: 999px) {
+  .cases-grid, .press-grid { grid-template-columns: repeat(2, 1fr); }
+  .cases-grid > :last-child:nth-child(odd), .press-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+  #cases .cases-grid, #midia .press-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .solution-grid { grid-template-columns: 1fr; }
+  .solution, .solution:last-child { padding: 28px; }
+  .solution-tagline, .solution-description { min-height: 0; }
+}
+
+/* Hero: legenda do iceberg com mais respiro e largura */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .hero-heading { gap: 40px; }
+  .iceberg-art { --label-w: 200px; --label-gap: 40px; --berg-h: clamp(340px, 34vw, 380px); }
+}
+
+/* Logos de clientes: maiores e com mais contraste */
+.partners-logos img { filter: grayscale(.35); opacity: .95; }
+.partners-logos a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 767px) {
+  .partners-logos img { min-height: 32px; max-height: 48px; max-width: 140px; }
+}
+
+/* Rodapé: "Configurações de cookies" igual aos demais links */
+.footer-links button { font: inherit; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: #fff; line-height: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.footer-links button:hover { color: var(--brand-cyan); }
+
+/* Rótulos em fonte monoespaçada: mínimo de 12px e contraste AA */
+.eyebrow, .section-label, .section-kicker, .contact-note, .audience-number, .case-tag, .need-go, .image-caption, .iceberg-label,
+.desktop-nav, .logo-title, .footer-soon, .video-more, .footer-links strong, .purpose-band > span { font-size: 12px; }
+.rail-note { font-size: 12px !important; }
+.eyebrow, .section-kicker, .contact-note, .audience-number, .case-tag, .need-go, .section-label span:first-child, .berg-eyebrow { color: var(--brand-blue-text); }
+.about .section-kicker, .about .purpose-band > span, .purpose-band > span { color: #e6f6fd; }
+
+/* Foco visível */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.site-footer :focus-visible, .cookie-banner :focus-visible, .about :focus-visible, .video-band :focus-visible, .hero-rail :focus-visible { outline-color: #8fdcff; }
+
+/* Alvos de toque de 44px no mobile */
+@media (max-width: 767px) {
+  .footer-links a, .footer-links button, .footer-bottom a, .footer-contact a, .text-link, .press-link, .video-more, .case-card h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  .mobile-nav a { min-height: 44px; align-items: center; }
+  .header-cta { min-height: 44px; display: inline-flex; align-items: center; }
+  .cookie-btn, .cookie-choices label, .solution summary, .privacy summary { min-height: 44px; }
+  .cookie-btn { display: inline-flex; align-items: center; justify-content: center; }
+}

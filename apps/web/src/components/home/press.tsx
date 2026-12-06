@@ -22,7 +22,7 @@ export function PressCard({ item }: { item: PressItem }) {
 	);
 
 	return item.url ? (
-		<a className="press-card" href={item.url} target="_blank" rel="noreferrer">{content}</a>
+		<a className="press-card" href={item.url} target="_blank" rel="noopener noreferrer">{content}</a>
 	) : (
 		<div className="press-card">{content}</div>
 	);

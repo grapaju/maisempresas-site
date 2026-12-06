@@ -24,11 +24,15 @@ export type SharedSettings = {
 	googleVerification: string;
 	footerLine1: string;
 	footerLine2: string;
-	contactEmail: string;
+	/** E-mail de contato codificado (ver `encodeEmail`); decodificado só no navegador. */
+	contactEmailEnc: string;
 	contactPhone: string;
 	whatsappUrl: string;
 	clientAreaUrl: string;
 };
+
+/** Base64 invertido: evita que o endereço apareça em texto puro no HTML e no JSON da página. */
+const encodeEmail = (email: string): string => [...Buffer.from(email, 'utf8').toString('base64')].reverse().join('');
 
 let sharedCache: { at: number; value: SharedSettings } | undefined;
 
@@ -49,7 +53,7 @@ export const getSharedSettings = async (): Promise<SharedSettings> => {
 		googleVerification: String(row?.google_site_verification ?? ''),
 		footerLine1: String(row?.footer_tagline_1 ?? ''),
 		footerLine2: String(row?.footer_tagline_2 ?? ''),
-		contactEmail: String(row?.contact_email ?? ''),
+		contactEmailEnc: encodeEmail(String(row?.contact_email ?? '').trim()),
 		contactPhone: String(row?.contact_phone ?? ''),
 		whatsappUrl: String(row?.whatsapp_url ?? '') || whatsappUrl({ phone: WHATSAPP_PHONE }),
 		clientAreaUrl: String(row?.client_area_url ?? '') || SUPPORT_PORTAL_URL,

@@ -129,7 +129,7 @@ const COLLECTIONS: Record<string, Collection> = {
 		publicCreate: true,
 	},
 	contacts: {
-		columns: { ...text(['name', 'company', 'email', 'phone', 'solution', 'message']), consent: 'bool' },
+		columns: { ...text(['name', 'company', 'email', 'phone', 'solution', 'message', 'consent_text']), consent: 'bool' },
 		required: ['name', 'company', 'email', 'solution', 'message'],
 		publicRead: false,
 		publicCreate: true,
@@ -149,6 +149,59 @@ class HttpError extends Error {
 
 const loginLimiter = new RateLimiterMemory({ points: 10, duration: 5 * 60 });
 const publicWriteLimiter = new RateLimiterMemory({ points: 30, duration: 60 });
+const contactLimiter = new RateLimiterMemory({ points: 5, duration: 10 * 60 });
+
+/** Campo oculto do formulário: só robôs o preenchem (ver HONEYPOT_FIELD em use-form-submission.ts). */
+const HONEYPOT_FIELD = 'company_website';
+
+const CONTACT_LIMITS: Record<string, number> = { name: 150, company: 150, email: 254, phone: 30, solution: 60, message: 5000, consent_text: 600 };
+const SINGLE_LINE_FIELDS = ['name', 'company', 'email', 'phone', 'solution', 'consent_text'];
+const PHONE_PATTERN = /^\+?[\d\s().-]{8,30}$/;
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+/** Remove caracteres de controle (e quebras de linha nos campos de uma linha só, contra injeção de cabeçalho de e-mail). */
+const sanitizeContact = (values: Record<string, unknown>) => {
+	for (const field of Object.keys(CONTACT_LIMITS)) {
+		if (typeof values[field] !== 'string') {
+			continue;
+		}
+
+		let value = (values[field] as string).replace(CONTROL_CHARACTERS, '');
+
+		if (SINGLE_LINE_FIELDS.includes(field)) {
+			value = value.replace(/\s+/g, ' ');
+		}
+
+		if (field === 'name' || field === 'company') {
+			value = value.replace(/[<>]/g, '');
+		}
+
+		values[field] = value.trim();
+	}
+};
+
+const allowedOrigins = (request: Request): Set<string> => {
+	const extra = [process.env.CANONICAL_ORIGIN, ...(process.env.ALLOWED_ORIGINS ?? '').split(',')]
+		.map((origin) => (origin ?? '').trim().replace(/\/$/, ''))
+		.filter(Boolean);
+	const host = request.get('x-forwarded-host') ?? request.get('host') ?? '';
+
+	return new Set([...extra, `https://${host}`, `http://${host}`]);
+};
+
+/** Proteção CSRF: um POST/PATCH/DELETE vindo de um navegador precisa ter o mesmo Origin do site (a API usa token Bearer, sem cookies). */
+const requireSameOrigin = (request: Request, _response: Response, next: NextFunction) => {
+	const origin = request.get('origin');
+
+	if (['GET', 'HEAD', 'OPTIONS'].includes(request.method) || !origin || allowedOrigins(request).has(origin.replace(/\/$/, ''))) {
+		next();
+
+		return;
+	}
+
+	next(new HttpError(403, 'Forbidden'));
+};
 
 const limit = (limiter: RateLimiterMemory) => async (request: Request, _response: Response, next: NextFunction) => {
 	try {
@@ -246,10 +299,19 @@ const validate = (name: string, collection: Collection, values: Record<string, u
 			throw new HttpError(400, 'consent is required');
 		}
 
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(values.email))) {
+		for (const [field, max] of Object.entries(CONTACT_LIMITS)) {
+			if (typeof values[field] === 'string' && values[field].length > max) {
+				throw new HttpError(400, `${field} is too long`);
+			}
+		}
+
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(values.email)) || /[<>,;"]/.test(String(values.email))) {
 			throw new HttpError(400, 'Invalid email');
 		}
 
+		if (values.phone && !PHONE_PATTERN.test(String(values.phone))) {
+			throw new HttpError(400, 'Invalid phone');
+		}
 		if (!SOLUTION_OPTIONS.includes(String(values.solution))) {
 			throw new HttpError(400, 'Invalid solution');
 		}
@@ -306,6 +368,8 @@ const mediaUpload = multer({
 });
 
 export const api = express.Router();
+
+api.use(requireSameOrigin);
 
 api.use(async (_request, _response, next) => {
 	try {
@@ -559,7 +623,15 @@ api.post(
 		const collection = getCollection(request.params.name);
 
 		if (collection.publicCreate) {
-			limit(publicWriteLimiter)(request, response, next);
+			limit(publicWriteLimiter)(request, response, (error?: unknown) => {
+				if (error || request.params.name !== 'contacts') {
+					next(error);
+
+					return;
+				}
+
+				limit(contactLimiter)(request, response, next);
+			});
 		} else {
 			requireAdmin(request, response, next);
 		}
@@ -568,10 +640,25 @@ api.post(
 	async (request, response) => {
 		const name = String(request.params.name);
 		const collection = getCollection(name);
+
+		// Honeypot: um robô que preencheu o campo oculto recebe sucesso, mas nada é gravado.
+		if (name === 'contacts' && String(request.body?.[HONEYPOT_FIELD] ?? '') !== '') {
+			response.status(201).json({ id: newId() });
+
+			return;
+		}
+
 		const values = pickValues(collection, request.body ?? {});
+
+		if (name === 'contacts') {
+			sanitizeContact(values);
+		}
 
 		validate(name, collection, values, false);
 
+		if (name === 'contacts') {
+			values.consent_at = new Date().toISOString();
+		}
 		if (request.file) {
 			values.image = await saveImage(request.file);
 		}
@@ -595,6 +682,10 @@ api.patch('/collections/:name/records/:id', requireAdmin, ...withBody, async (re
 	const name = String(request.params.name);
 	const collection = getCollection(name);
 	const values = pickValues(collection, request.body ?? {});
+
+	if (name === 'contacts') {
+		sanitizeContact(values);
+	}
 
 	validate(name, collection, values, true);
 

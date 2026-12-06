@@ -78,7 +78,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 					))}
 				</nav>
 				<div className="admin-side-foot">
-					<a href="/" target="_blank" rel="noreferrer">
+					<a href="/" target="_blank" rel="noopener noreferrer">
 						<ExternalLink size={15} /> Ver site
 					</a>
 					<button

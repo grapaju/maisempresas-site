@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { useRouteLoaderData } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
 import { api } from '@/lib/api-client';
 import { trackEvent } from '@/lib/metrics';
 import type { SolutionRecord } from '@/data/site-defaults';
 import { PRIVACY_PATH } from '@/data/privacy-policy';
+import { ObfuscatedEmail } from '@/components/obfuscated-email';
 
 export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRecord[]; whatsappUrl?: string }) {
+	const shared = useRouteLoaderData('root') as { contactEmailEnc?: string } | undefined;
 	const form = useFormSubmission({
 		submit: async (_values, data) => {
 			data.set('consent', 'true');
+			data.delete('consent_checkbox');
+			// Registro do consentimento (LGPD): o texto exato exibido ao visitante; a data/hora é gravada pelo servidor.
+			data.set('consent_text', (document.getElementById('contact-consent-text')?.textContent ?? '').trim());
 			const record = await api.collection('contacts').create(data);
 			trackEvent('contact_submit', String(data.get('solution') ?? ''));
 			return record;
@@ -37,28 +43,28 @@ export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRe
 				<form onSubmit={form.onSubmit}>
 					<input {...form.honeypotProps} />
 					<div className="form-row">
-						<label>
+						<label htmlFor="contact-name">
 							Nome
-							<input name="name" placeholder="Como podemos chamar você?" required maxLength={150} autoComplete="name" />
+							<input id="contact-name" name="name" aria-required="true" placeholder="Como podemos chamar você?" required maxLength={150} autoComplete="name" />
 						</label>
-						<label>
+						<label htmlFor="contact-company">
 							Empresa
-							<input name="company" placeholder="Nome da sua empresa" required maxLength={150} autoComplete="organization" />
+							<input id="contact-company" name="company" aria-required="true" placeholder="Nome da sua empresa" required maxLength={150} autoComplete="organization" />
 						</label>
 					</div>
 					<div className="form-row">
-						<label>
+						<label htmlFor="contact-email">
 							E-mail corporativo
-							<input name="email" type="email" placeholder="voce@empresa.com.br" required autoComplete="email" />
+							<input id="contact-email" name="email" type="email" aria-required="true" placeholder="voce@empresa.com.br" required autoComplete="email" />
 						</label>
-						<label>
+						<label htmlFor="contact-phone">
 							Telefone
-							<input name="phone" type="tel" placeholder="(00) 00000-0000" maxLength={30} autoComplete="tel" />
+							<input id="contact-phone" name="phone" type="tel" placeholder="(00) 00000-0000" maxLength={30} autoComplete="tel" />
 						</label>
 					</div>
-					<label>
+					<label htmlFor="contact-solution">
 						Solução de interesse
-						<select name="solution" required value={selected} onChange={(e) => setSelected(e.target.value)}>
+						<select id="contact-solution" name="solution" required aria-required="true" value={selected} onChange={(e) => setSelected(e.target.value)}>
 							<option value="" disabled>
 								Selecione uma solução
 							</option>
@@ -70,13 +76,13 @@ export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRe
 							<option value="Soluções integradas">Soluções integradas</option>
 						</select>
 					</label>
-					<label>
+					<label htmlFor="contact-message">
 						Mensagem
-						<textarea name="message" rows={3} placeholder="Como podemos ajudar?" required maxLength={5000} />
+						<textarea id="contact-message" name="message" rows={3} placeholder="Como podemos ajudar?" required aria-required="true" maxLength={5000} />
 					</label>
-					<label className="consent">
-						<input type="checkbox" required />{' '}
-						<span>
+					<label className="consent" htmlFor="contact-consent">
+						<input id="contact-consent" name="consent_checkbox" type="checkbox" required aria-required="true" />{' '}
+						<span id="contact-consent-text">
 							Concordo com o uso dos meus dados para responder a esta solicitação, conforme a{' '}
 							<a href={PRIVACY_PATH}>Política de privacidade</a>.
 						</span>
@@ -113,7 +119,7 @@ export function Contact({ solutions, whatsappUrl = '' }: { solutions: SolutionRe
 					Os dados enviados neste formulário são armazenados de forma privada e usados para analisar sua
 					solicitação e entrar em contato sobre as soluções da Mais Empresas. Não são publicados no site. Envie
 					apenas as informações necessárias. Para exercer seus direitos de acesso, correção ou exclusão,
-					escreva para contato@maisempresas.net. Saiba mais na <a href={PRIVACY_PATH}>Política de privacidade</a>.
+					escreva para <ObfuscatedEmail encoded={shared?.contactEmailEnc} />. Saiba mais na <a href={PRIVACY_PATH}>Política de privacidade</a>.
 				</p>
 			</details>
 		</section>

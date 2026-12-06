@@ -91,7 +91,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 	}
 
 	if (input.noindex || siteNoindexFrom(matches)) {
-		tags.push({ name: 'robots', content: 'noindex' });
+		tags.push({ name: 'robots', content: input.noindex && !siteNoindexFrom(matches) ? 'noindex' : 'noindex, nofollow' });
 	}
 
 	for (const block of [input.jsonLd ?? []].flat()) {

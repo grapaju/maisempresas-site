@@ -46,8 +46,8 @@ export function SeoEditor() {
 				})}
 				<p className="admin-note">
 					Depois de verificar o site, envie o mapa do site em Search Console → Sitemaps:{' '}
-					<a href="/sitemap.xml" target="_blank" rel="noreferrer">/sitemap.xml</a>. O arquivo{' '}
-					<a href="/robots.txt" target="_blank" rel="noreferrer">/robots.txt</a> já está configurado.
+					<a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">/sitemap.xml</a>. O arquivo{' '}
+					<a href="/robots.txt" target="_blank" rel="noopener noreferrer">/robots.txt</a> já está configurado.
 				</p>
 
 				<h2>Google Analytics</h2>
